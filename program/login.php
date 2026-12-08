@@ -43,9 +43,9 @@ fm_session_start();
       <div class="row"><label><?= h(fm_t('パスワード')) ?></label><input type="password" name="password" required autocomplete="current-password"></div>
       <button class="btn login-btn" type="submit"><?= h(fm_t('ログイン')) ?></button>
     </form>
+    <p class="login-version">Muse Chooses Mail v<?= FM_VERSION ?></p>
   </div>
 </main>
-<p class="login-version">Muse Chooses Mail v<?= FM_VERSION ?></p>
 <?= fm_lang_links() ?>
 </body>
 </html>
