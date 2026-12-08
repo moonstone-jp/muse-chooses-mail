@@ -1,0 +1,247 @@
+/* FiltreMail ― 魔法のフィルトレ便
+   世界観: 夜空と魔法。深い紫の空に、ピンクと金の星屑。
+   闇（ノワール）をフィルトレして、大切なメールだけを届ける。 */
+:root{
+  --violet:#7b3fc7; --violet2:#a55eea; --pink:#d94f9e; --pink2:#f278b8;
+  --deep:#3d1e63; --ink:#33254d; --mut:#7a6a94; --gold:#d9a441;
+  --bg:#f7f2fc; --card:#ffffff; --line:#e6dcf5; --ok:#149e74; --ng:#d64560; --warn:#b7791f;
+  --radius:20px; --shadow:0 8px 28px rgba(91,42,134,.12);
+  --serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;
+}
+*{box-sizing:border-box}
+::selection{background:#f6c9e3}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+  color:var(--ink);line-height:1.6;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(rgba(165,94,234,.16) 1.2px, transparent 1.4px),
+    radial-gradient(rgba(217,79,158,.13) 1px, transparent 1.2px),
+    radial-gradient(rgba(217,164,65,.15) 1px, transparent 1.2px),
+    linear-gradient(180deg,#f1e7fd 0%,var(--bg) 260px);
+  background-size:90px 90px,140px 140px,190px 190px,100% 100%;
+  background-position:0 0,34px 52px,80px 18px,0 0}
+a{color:#8a2d91;text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{background:linear-gradient(90deg,#2e1450,#5b2a86 45%,#9333a6 80%,#c2439d);color:#fff;position:sticky;top:0;z-index:10;
+  box-shadow:var(--shadow);border-bottom:2px solid rgba(217,164,65,.55)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:url(header-ridge.webp) center bottom/cover no-repeat;opacity:.5;pointer-events:none}
+.topbar-in{max-width:1080px;margin:0 auto;padding:12px 20px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+.brand{color:#fff;font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:.05em}
+.brand small{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:400;font-size:12px;opacity:.88;margin-left:6px;letter-spacing:.08em}
+.brand:hover{text-decoration:none}
+.brand-icon{height:30px;width:auto;vertical-align:-10px;margin-right:2px;filter:none}
+.topbar nav{display:flex;gap:18px;flex-wrap:wrap}
+.topbar nav a{color:#f6e7ff;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 48px}
+.foot{text-align:center;color:var(--mut);font-size:12px;padding:24px 12px 40px;letter-spacing:.04em}
+h1{font-family:var(--serif);font-size:25px;margin:4px 0 16px;letter-spacing:.03em;color:var(--deep)}
+h2{font-family:var(--serif);font-size:18px;margin:0 0 12px;letter-spacing:.03em;color:var(--deep)}
+details.fold>summary{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.03em;color:var(--deep);cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"▸";margin-left:auto;color:var(--mut);font-size:15px}
+details.fold[open ]>summary::after{content:"▾"}
+details.fold[open ]>summary{margin-bottom:12px}
+details.fold:not([open ]){padding-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:24px 20px 20px;margin-bottom:20px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--pink),var(--violet),var(--gold))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.grid .card{margin-bottom:0}
+.flash{border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.flash.ok{background:#e9f9f1;color:var(--ok);border:1px solid #bfe8d4}
+.flash.err{background:#fdeef2;color:var(--ng);border:1px solid #f3c2cf}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12px;letter-spacing:.06em}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.badge.keep{background:#fde7f3;color:#b03a7d}
+.badge.drop{background:#ece7f5;color:#6d5a8f}
+.badge.off{background:#f1edf8;color:var(--mut)}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--pink2),var(--pink) 55%,var(--violet));color:#fff;border:none;border-radius:999px;
+  padding:9px 20px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 3px 12px rgba(160,60,160,.35)}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.sub{background:#fff;color:var(--deep);border:1px solid var(--violet);box-shadow:none}
+.btn.danger{background:#fff;color:var(--ng);border:1px solid #e5a4b5;box-shadow:none}
+.btn.sm{padding:5px 14px;font-size:13px}
+form .row{margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+input[type=text],input[type=password],input[type=email],input[type=number],select,textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fdfbff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--violet2);border-color:transparent}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+.num{font-size:28px;font-weight:700;color:var(--deep)}
+.stat{display:flex;gap:28px;flex-wrap:wrap}
+.stat div span{display:block;font-size:12px;color:var(--mut)}
+code{background:#f3edfc;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px;word-break:break-all}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.steps span{padding:4px 12px;border-radius:999px;background:#ece3fa;color:var(--mut);font-size:12px}
+.steps span.on{background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;font-weight:600}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.checks li:last-child{border-bottom:none}
+.mut{color:var(--mut)} .small{font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.loginbox{max-width:420px;margin:48px auto;text-align:left}
+.loginbox h1{text-align:center;font-size:28px}
+.loginbox .mut{text-align:center}
+
+/* ログイン画面（2026-11-03 実装）
+   世界観は背景の画だけに置く。文言は通常のまま。
+   夜空の紫、左端に小さなツリーハウス、金の星は小さく。
+   ピンクはパネル上端の細い線だけ。 */
+body.login-page{background:#2a1650 url('login-bg.jpg') center center/cover no-repeat fixed}
+body.login-page .wrap{max-width:none;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;position:relative;z-index:3}
+#moon{position:fixed;z-index:0;pointer-events:none;width:clamp(46px,7.5vw,86px);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 0 14px rgba(240,235,200,.45)) drop-shadow(0 0 44px rgba(220,210,160,.18))}
+.login-ridge{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:1;pointer-events:none}
+.login-fg{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:2;pointer-events:none}
+.login-panel{width:100%;max-width:430px;margin:0;padding:38px 38px 30px;border-radius:18px;
+  background:rgba(255,255,255,.97);box-shadow:0 24px 60px rgba(16,4,38,.45)}
+.login-panel::before{height:2px;background:linear-gradient(90deg,transparent,var(--pink2) 30%,var(--pink2) 70%,transparent)}
+.login-brand{font-size:36px;margin:2px 0 0;letter-spacing:.02em}
+.login-divider{display:flex;align-items:center;gap:10px;margin:14px auto 4px;max-width:180px}
+.login-divider::before,.login-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.login-divider span{color:var(--gold);font-size:12px;line-height:1}
+.login-sub{margin:6px 0 18px}
+.login-panel .flash{text-align:left}
+.login-panel input[type=text],.login-panel input[type=password]{padding:12px 14px;border-radius:12px}
+.login-btn{width:100%;margin-top:6px;padding:13px 20px;font-size:15px;
+  background:linear-gradient(180deg,#4b2a7d,#37205e);box-shadow:0 6px 18px rgba(46,20,80,.35)}
+@media(max-width:480px){.login-panel{padding:30px 24px 24px}.login-brand{font-size:30px}}
+
+/* v2.10: 見出しクリックで畳めるカード */
+.card.collapsible>h2{cursor:pointer}
+.card.collapsible>h2::after{content:"▾";float:right;color:var(--mut);font-size:15px}
+.card.collapsible.collapsed>h2::after{content:"▸"}
+.card.collapsible.collapsed>*:not(h2){display:none!important}
+
+/* v3.1: シンプルUI（スイッチ/セグメント/1行リスト） */
+.stat.trio{gap:10px}
+.stat.trio>div{flex:1;background:#f6f2fc;border-radius:12px;padding:10px 6px;text-align:center}
+.stat.trio>div span{font-size:11px}
+.stat.trio .num{font-size:24px}
+.mrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.mrow:first-of-type{border-top:none}
+.mrow .subj{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .star{font-weight:700}
+.mrow .star.keep{color:var(--gold)}
+.mrow .star.drop{color:var(--mut)}
+.dot{width:9px;height:9px;border-radius:50%;background:#c9c2d8;flex:none}
+.dot.on{background:#2f9e5f}
+.srow{display:flex;align-items:center;gap:8px;padding:13px 2px;border-top:1px solid var(--line);font-size:15px}
+.srow:first-of-type{border-top:none}
+.srow .chev{margin-left:auto;color:var(--mut);text-decoration:none}
+a.srow{color:inherit;text-decoration:none}
+.switch{margin-left:auto;width:46px;height:26px;border-radius:13px;background:#ddd6ec;position:relative;cursor:pointer;flex:none;display:inline-block}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch.on{background:var(--deep)}
+.switch.on::after{left:23px}
+.seg{display:flex;gap:6px}
+.seg label{flex:1;text-align:center;font-size:13px;padding:8px 0;border:1px solid var(--line);border-radius:9px;color:var(--mut);cursor:pointer;margin:0;font-weight:600}
+.seg input{display:none}
+.seg label:has(input:checked){background:var(--deep);color:#fff;border-color:var(--deep)}
+
+/* v3.2: ログイン画面（白基調・線画・背景なし） */
+body.login-simple{background:#fff;margin:0}
+.login-main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-box{width:320px;max-width:100%;text-align:center}
+.login-mark{width:200px;max-width:80%;height:auto;display:block;margin:0 auto}
+.login-wordmark{font-size:21px;letter-spacing:.35em;font-weight:600;color:var(--ink);margin:16px 0 4px;padding-left:.35em}
+.login-tag{font-size:10px;letter-spacing:.25em;color:#a08fc0;margin:0 0 28px;padding-left:.25em}
+.login-simple .row{text-align:left;margin-bottom:18px}
+.login-simple .row label{font-size:10px;letter-spacing:.15em;color:#a08fc0}
+.login-simple input{border:none;border-bottom:1px solid #cfc4e4;border-radius:0;background:transparent;padding:8px 2px;font-size:15px}
+.login-simple input:focus{outline:none;border-bottom-color:var(--deep)}
+.login-simple .btn.login-btn{width:100%;margin-top:6px;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:999px;letter-spacing:.3em;padding:11px 0;font-size:13px}
+
+/* v3.4: 白基調・線画テーマ（管理画面全体） */
+::selection{background:#eee7f8}
+body{background:#fff;background-image:none}
+a{color:var(--deep)}
+.topbar{background:#fff;color:var(--ink);box-shadow:none;border-bottom:1px solid var(--line)}
+.topbar::after{display:none}
+.topbar-in{padding:12px 20px}
+.brand{color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:600;letter-spacing:.04em}
+.topbar nav a{color:var(--mut)}
+.topbar nav a:hover{color:var(--ink);text-decoration:none}
+h1,h2,details.fold>summary{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:600}
+.card{box-shadow:none;border-color:#e7e2f0;border-radius:16px}
+.card::before{display:none}
+.btn{background:#fff;color:var(--ink);border:1px solid var(--ink);box-shadow:none;font-weight:600}
+.btn:hover{opacity:1;background:#f6f2fc}
+.btn.sub{border-color:#cfc4e4;color:var(--mut)}
+.btn.danger{border-color:#e5a4b5;color:var(--ng)}
+.btn.sm{border-width:1px}
+input[type=text],input[type=password],input[type=email],input[type=number],select,textarea{background:#fff;border-color:#ddd5ec}
+input:focus,select:focus,textarea:focus{outline:2px solid #cfc4e4}
+input[type=checkbox],input[type=radio]{accent-color:var(--deep)}
+.badge{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.badge.keep{border-color:var(--gold);color:#96700f}
+.flash.ok{background:#fff}
+.flash.err{background:#fff}
+.stat.trio>div{background:#fff;border:1px solid var(--line)}
+.steps span.on{background:var(--deep)}
+code{background:#faf8fd}
+
+/* v3.5: 設定のタブ */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs a{padding:9px 14px;color:var(--mut);font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.tabs a:hover{text-decoration:none;color:var(--ink)}
+
+/* v3.5.2: 判定バッジの色（要=青 / 不要=赤）と不要行の背景 */
+.badge.keep{border-color:#2f5fd0;color:#2f5fd0}
+.badge.drop{border-color:#d64560;color:#d64560}
+.mrow{padding:8px 10px;margin-left:-10px;margin-right:-10px;border-radius:8px}
+.mrow.drop{background:#f6f6f7}
+
+/* v3.5.3: バッジは白背景・要不要で同幅 / 不要行はグレー（表でも） */
+.badge.keep,.badge.drop,.badge.off{background:#fff}
+.badge.keep,.badge.drop{min-width:48px;text-align:center;box-sizing:border-box}
+table tr.drop td{background:#f6f6f7}
+
+/* v3.5.4: バッジは改行させない */
+.badge{white-space:nowrap}
+
+/* v3.6: 判定ログの表をはみ出させない＋ページャー */
+table.logtable{table-layout:fixed;width:100%}
+table.logtable td{overflow-wrap:anywhere}
+.pager{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.pager a,.pager span.cur{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;color:var(--ink);background:#fff}
+.pager span.cur{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.pager a:hover{text-decoration:none;border-color:var(--ink)}
+
+/* v3.6.4: 表の上のページャー */
+.pager.top{margin-top:0;margin-bottom:14px}
+
+/* v3.6.5: ページャー横の件数コンボ */
+.pager .pp-form{margin-left:auto;display:flex;align-items:center;gap:6px}
+.pager .pp-form select{font-size:13px;padding:3px 6px}
+
+/* v3.6.6: ページャー行の高さ・並びを揃える */
+.pager{align-items:center}
+.pager .pp-form{display:flex;align-items:center;gap:6px;margin-left:auto}
+.pager .pp-label{font-size:13px;color:var(--mut);white-space:nowrap}
+.pager .pp-form select{font-size:13px;padding:4px 6px;height:30px;border-radius:8px}
+
+/* v3.9: wordmark "Muse Chooses Mail" — Helvetica */
+.login-wordmark{font-family:"Helvetica Neue",Helvetica,Arial,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif}
+
+
+/* v3.11: サブタブ（ピル型） */
+.subtabs{display:flex;gap:6px;margin-bottom:16px}
+.subtabs a{padding:5px 14px;font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px}
+.subtabs a.on{color:#fff;background:var(--ink);border-color:var(--ink);font-weight:600}
+.subtabs a:hover{text-decoration:none;color:var(--ink)}
+.subtabs a.on:hover{color:#fff}
+
+/* v3.14: バージョン表示と注意ボックス */
+.login-version{text-align:center;color:var(--mut);font-size:11px;letter-spacing:.12em;margin:18px 0 0}
+.notice-warn{margin:6px 0 10px;padding:8px 10px;background:#fdf6e0;border:1px solid #e8d48a;border-radius:8px;font-size:12.5px;line-height:1.6}
+.lang-switch{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:12px}
+.lang-switch a{color:var(--mut);text-decoration:none}
+.lang-switch a:hover{color:var(--ink,#333)}
+.lang-switch .on{color:var(--ink,#333);font-weight:700}
