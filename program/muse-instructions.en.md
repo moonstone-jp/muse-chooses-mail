@@ -1,7 +1,7 @@
 # Muse Chooses Mail — Operating Instructions (for Muse)
 
 - Supported version: Muse Chooses Mail v3.15
-- Instructions version: 4 (English edition)
+- Instructions version: 5 (English edition)
 
 ## What this is
 
@@ -217,6 +217,13 @@ Folder structures differ per user, and folders can be added later.
    in that folder is only collected and stays unjudged (do not judge or move
    it; the API also refuses decisions for undecided folders). Once a policy
    is set, the held-back mail becomes subject to judgment too.
+
+## Where reports go
+
+Collect patrol reports in a dedicated side chat, named "Muse Chooses Mail
+notifications". Do not mix them into the main chat. If the dedicated chat
+does not exist yet, create it before starting the patrols. If the user
+prefers a different destination, follow their preference.
 
 ## Report format
 
